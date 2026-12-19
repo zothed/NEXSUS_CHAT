@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09080f">
+  <meta name="description" content="NEXUS CHAT — приватное пространство для общения">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/themes.css">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+  <title>NEXUS CHAT</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="NEXUS CHAT">
+        <span class="brand-mark">N</span><span>NEXUS <b>CHAT</b></span>
+      </a>
+      <div class="profile-mini">
+        <div class="avatar avatar-purple">N</div>
+        <div class="profile-copy"><strong>Ваш профиль</strong><small>Локальный режим</small></div>
+        <span class="status-dot"></span>
+      </div>
+      <nav class="side-nav" aria-label="Основная навигация">
+        <button class="nav-item active" data-view="chats"><span>▤</span>Чаты <kbd>1</kbd></button>
+        <button class="nav-item" data-view="contacts"><span>♙</span>Контакты</button>
+        <button class="nav-item" data-view="stories"><span>◉</span>Истории</button>
+        <button class="nav-item" data-view="settings"><span>⚙</span>Настройки</button>
+      </nav>
+      <div class="sidebar-bottom"><span class="secure-mark">⌑</span><span>Ваше пространство общения</span><small>v0.1 · интерфейс</small></div>
+    </aside>
+
+    <main class="main-area">
+      <section class="view active" id="view-chats">
+        <header class="topbar"><div><p class="eyebrow">ВАШЕ ОБЩЕНИЕ</p><h1>Чаты</h1></div><button class="icon-button" id="new-chat" aria-label="Новый чат">＋</button></header>
+        <div class="search-wrap"><span>⌕</span><input id="chat-search" type="search" placeholder="Поиск по чатам" autocomplete="off"></div>
+        <div class="chat-layout">
+          <div class="chat-list" id="chat-list">
+            <button class="chat-row selected" data-chat="nexus">
+              <div class="avatar avatar-purple">N</div><div class="chat-meta"><div class="chat-line"><strong>NEXUS TEAM</strong><time>12:42</time></div><p>Добро пожаловать в NEXUS CHAT</p></div><i class="unread">1</i>
+            </button>
+            <button class="chat-row" data-chat="alex">
+              <div class="avatar avatar-blue">А</div><div class="chat-meta"><div class="chat-line"><strong>Александр</strong><time>Вчера</time></div><p>Отправил тебе файл</p></div>
+            </button>
+            <button class="chat-row" data-chat="design">
+              <div class="avatar avatar-pink">D</div><div class="chat-meta"><div class="chat-line"><strong>Дизайн / идеи</strong><time>Пн</time></div><p>Мария: выглядит отлично!</p></div>
+            </button>
+          </div>
+          <section class="conversation" aria-label="Переписка">
+            <div class="conversation-head"><div class="avatar avatar-purple" id="conversation-avatar">N</div><div><strong id="conversation-name">NEXUS TEAM</strong><small id="conversation-status">Пространство проекта</small></div><button class="icon-button more-button" aria-label="Дополнительно">•••</button></div>
+            <div class="messages" id="messages">
+              <div class="date-divider"><span>Сегодня</span></div>
+              <div class="message received"><div class="bubble">Добро пожаловать в NEXUS CHAT! Здесь появится ваша переписка после подключения Firebase.<time>12:40</time></div></div>
+              <div class="message sent"><div class="bubble">Начинаем 🚀<time>12:42 · локально</time></div></div>
+              <div class="empty-note">Это предварительный интерфейс. Сообщения пока не отправляются на сервер.</div>
+            </div>
+            <form class="composer" id="composer"><button type="button" class="attach-button" title="Вложения пока недоступны">＋</button><input id="message-input" placeholder="Написать сообщение…" autocomplete="off" disabled><button class="send-button" type="submit" disabled>➤</button></form>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-contacts">
+        <header class="topbar"><div><p class="eyebrow">ЛЮДИ РЯДОМ С ВАМИ</p><h1>Контакты</h1></div><button class="icon-button" aria-label="Добавить контакт" id="add-contact">＋</button></header>
+        <div class="search-wrap"><span>⌕</span><input id="contact-search" type="search" placeholder="Найти по имени или @username"></div>
+        <div class="section-card"><div class="section-heading"><h2>Ваши контакты</h2><span class="muted">Пример интерфейса</span></div>
+          <div class="person-row"><div class="avatar avatar-blue">А</div><div class="person-copy"><strong>Александр</strong><small>@alex_demo</small></div><span class="online-label">● онлайн</span></div>
+          <div class="person-row"><div class="avatar avatar-pink">М</div><div class="person-copy"><strong>Мария</strong><small>@maria_demo</small></div><span class="muted">был(а) недавно</span></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-stories">
+        <header class="topbar"><div><p class="eyebrow">МОМЕНТЫ</p><h1>Истории</h1></div><button class="icon-button" id="add-story" aria-label="Добавить историю">＋</button></header>
+        <div class="story-strip">
+          <button class="story-item own-story" id="story-own"><span class="story-ring"><span class="avatar avatar-purple">＋</span></span><strong>Моя история</strong><small>Добавить момент</small></button>
+          <div class="story-item"><span class="story-ring"><span class="avatar avatar-blue">А</span></span><strong>Александр</strong><small>2 часа назад</small></div>
+          <div class="story-item"><span class="story-ring"><span class="avatar avatar-pink">М</span></span><strong>Мария</strong><small>Вчера</small></div>
+        </div>
+        <div class="story-placeholder"><div class="story-symbol">◉</div><h2>Истории — отдельное пространство</h2><p>Публикация и просмотр историй появятся после подключения хранилища и серверной логики.</p></div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <header class="topbar"><div><p class="eyebrow">ПЕРСОНАЛИЗАЦИЯ</p><h1>Настройки</h1></div></header>
+        <div class="settings-grid">
+          <div class="section-card"><div class="section-heading"><h2>Внешний вид</h2><span class="muted">Сохраняется на устройстве</span></div>
+            <label class="setting-row">Тема<select id="theme-select"><option value="dark">Тёмная</option><option value="amoled">AMOLED</option><option value="light">Светлая</option></select></label>
+            <label class="setting-row">Акцентный цвет<input id="accent-select" type="color" value="#9b6cff"></label>
+            <label class="setting-row">Размер текста<select id="font-select"><option value="14">Компактный</option><option value="16" selected>Стандартный</option><option value="18">Крупный</option></select></label>
+          </div>
+          <div class="section-card"><div class="section-heading"><h2>Аккаунт и безопасность</h2></div>
+            <div class="setting-row"><span>Статус</span><span class="status-pill">Firebase не подключён</span></div>
+            <p class="help-text">Регистрация, синхронизация, звонки, загрузка медиа и шифрование пока не активны. Не вводите здесь реальные пароли или личные данные.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <nav class="mobile-nav" aria-label="Мобильная навигация">
+      <button class="mobile-nav-item active" data-view="chats"><span>▤</span><small>Чаты</small></button>
+      <button class="mobile-nav-item" data-view="contacts"><span>♙</span><small>Контакты</small></button>
+      <button class="mobile-nav-item" data-view="stories"><span>◉</span><small>Истории</small></button>
+      <button class="mobile-nav-item" data-view="settings"><span>⚙</span><small>Настройки</small></button>
+    </nav>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
