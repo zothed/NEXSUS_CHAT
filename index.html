@@ -1,108 +1,101 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#09080f">
-  <meta name="description" content="NEXUS CHAT — приватное пространство для общения">
-  <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./css/themes.css">
-  <link rel="stylesheet" href="./css/style.css">
-  <link rel="stylesheet" href="./css/responsive.css">
-  <title>NEXUS CHAT</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090812"><meta name="description" content="NEXUS CHAT — пространство для общения">
+<link rel="manifest" href="./manifest.json"><link rel="icon" href="./assets/icon.svg">
+<link rel="stylesheet" href="./css/style.css"><title>NEXUS CHAT</title>
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="#" aria-label="NEXUS CHAT">
-        <span class="brand-mark">N</span><span>NEXUS <b>CHAT</b></span>
-      </a>
-      <div class="profile-mini">
-        <div class="avatar avatar-purple">N</div>
-        <div class="profile-copy"><strong>Ваш профиль</strong><small>Локальный режим</small></div>
-        <span class="status-dot"></span>
-      </div>
-      <nav class="side-nav" aria-label="Основная навигация">
-        <button class="nav-item active" data-view="chats"><span>▤</span>Чаты <kbd>1</kbd></button>
-        <button class="nav-item" data-view="contacts"><span>♙</span>Контакты</button>
-        <button class="nav-item" data-view="stories"><span>◉</span>Истории</button>
-        <button class="nav-item" data-view="settings"><span>⚙</span>Настройки</button>
-      </nav>
-      <div class="sidebar-bottom"><span class="secure-mark">⌑</span><span>Ваше пространство общения</span><small>v0.1 · интерфейс</small></div>
-    </aside>
-
-    <main class="main-area">
-      <section class="view active" id="view-chats">
-        <header class="topbar"><div><p class="eyebrow">ВАШЕ ОБЩЕНИЕ</p><h1>Чаты</h1></div><button class="icon-button" id="new-chat" aria-label="Новый чат">＋</button></header>
-        <div class="search-wrap"><span>⌕</span><input id="chat-search" type="search" placeholder="Поиск по чатам" autocomplete="off"></div>
-        <div class="chat-layout">
-          <div class="chat-list" id="chat-list">
-            <button class="chat-row selected" data-chat="nexus">
-              <div class="avatar avatar-purple">N</div><div class="chat-meta"><div class="chat-line"><strong>NEXUS TEAM</strong><time>12:42</time></div><p>Добро пожаловать в NEXUS CHAT</p></div><i class="unread">1</i>
-            </button>
-            <button class="chat-row" data-chat="alex">
-              <div class="avatar avatar-blue">А</div><div class="chat-meta"><div class="chat-line"><strong>Александр</strong><time>Вчера</time></div><p>Отправил тебе файл</p></div>
-            </button>
-            <button class="chat-row" data-chat="design">
-              <div class="avatar avatar-pink">D</div><div class="chat-meta"><div class="chat-line"><strong>Дизайн / идеи</strong><time>Пн</time></div><p>Мария: выглядит отлично!</p></div>
-            </button>
-          </div>
-          <section class="conversation" aria-label="Переписка">
-            <div class="conversation-head"><div class="avatar avatar-purple" id="conversation-avatar">N</div><div><strong id="conversation-name">NEXUS TEAM</strong><small id="conversation-status">Пространство проекта</small></div><button class="icon-button more-button" aria-label="Дополнительно">•••</button></div>
-            <div class="messages" id="messages">
-              <div class="date-divider"><span>Сегодня</span></div>
-              <div class="message received"><div class="bubble">Добро пожаловать в NEXUS CHAT! Здесь появится ваша переписка после подключения Firebase.<time>12:40</time></div></div>
-              <div class="message sent"><div class="bubble">Начинаем 🚀<time>12:42 · локально</time></div></div>
-              <div class="empty-note">Это предварительный интерфейс. Сообщения пока не отправляются на сервер.</div>
-            </div>
-            <form class="composer" id="composer"><button type="button" class="attach-button" title="Вложения пока недоступны">＋</button><input id="message-input" placeholder="Написать сообщение…" autocomplete="off" disabled><button class="send-button" type="submit" disabled>➤</button></form>
-          </section>
-        </div>
-      </section>
-
-      <section class="view" id="view-contacts">
-        <header class="topbar"><div><p class="eyebrow">ЛЮДИ РЯДОМ С ВАМИ</p><h1>Контакты</h1></div><button class="icon-button" aria-label="Добавить контакт" id="add-contact">＋</button></header>
-        <div class="search-wrap"><span>⌕</span><input id="contact-search" type="search" placeholder="Найти по имени или @username"></div>
-        <div class="section-card"><div class="section-heading"><h2>Ваши контакты</h2><span class="muted">Пример интерфейса</span></div>
-          <div class="person-row"><div class="avatar avatar-blue">А</div><div class="person-copy"><strong>Александр</strong><small>@alex_demo</small></div><span class="online-label">● онлайн</span></div>
-          <div class="person-row"><div class="avatar avatar-pink">М</div><div class="person-copy"><strong>Мария</strong><small>@maria_demo</small></div><span class="muted">был(а) недавно</span></div>
-        </div>
-      </section>
-
-      <section class="view" id="view-stories">
-        <header class="topbar"><div><p class="eyebrow">МОМЕНТЫ</p><h1>Истории</h1></div><button class="icon-button" id="add-story" aria-label="Добавить историю">＋</button></header>
-        <div class="story-strip">
-          <button class="story-item own-story" id="story-own"><span class="story-ring"><span class="avatar avatar-purple">＋</span></span><strong>Моя история</strong><small>Добавить момент</small></button>
-          <div class="story-item"><span class="story-ring"><span class="avatar avatar-blue">А</span></span><strong>Александр</strong><small>2 часа назад</small></div>
-          <div class="story-item"><span class="story-ring"><span class="avatar avatar-pink">М</span></span><strong>Мария</strong><small>Вчера</small></div>
-        </div>
-        <div class="story-placeholder"><div class="story-symbol">◉</div><h2>Истории — отдельное пространство</h2><p>Публикация и просмотр историй появятся после подключения хранилища и серверной логики.</p></div>
-      </section>
-
-      <section class="view" id="view-settings">
-        <header class="topbar"><div><p class="eyebrow">ПЕРСОНАЛИЗАЦИЯ</p><h1>Настройки</h1></div></header>
-        <div class="settings-grid">
-          <div class="section-card"><div class="section-heading"><h2>Внешний вид</h2><span class="muted">Сохраняется на устройстве</span></div>
-            <label class="setting-row">Тема<select id="theme-select"><option value="dark">Тёмная</option><option value="amoled">AMOLED</option><option value="light">Светлая</option></select></label>
-            <label class="setting-row">Акцентный цвет<input id="accent-select" type="color" value="#9b6cff"></label>
-            <label class="setting-row">Размер текста<select id="font-select"><option value="14">Компактный</option><option value="16" selected>Стандартный</option><option value="18">Крупный</option></select></label>
-          </div>
-          <div class="section-card"><div class="section-heading"><h2>Аккаунт и безопасность</h2></div>
-            <div class="setting-row"><span>Статус</span><span class="status-pill">Firebase не подключён</span></div>
-            <p class="help-text">Регистрация, синхронизация, звонки, загрузка медиа и шифрование пока не активны. Не вводите здесь реальные пароли или личные данные.</p>
-          </div>
-        </div>
-      </section>
-    </main>
-    <nav class="mobile-nav" aria-label="Мобильная навигация">
-      <button class="mobile-nav-item active" data-view="chats"><span>▤</span><small>Чаты</small></button>
-      <button class="mobile-nav-item" data-view="contacts"><span>♙</span><small>Контакты</small></button>
-      <button class="mobile-nav-item" data-view="stories"><span>◉</span><small>Истории</small></button>
-      <button class="mobile-nav-item" data-view="settings"><span>⚙</span><small>Настройки</small></button>
-    </nav>
+<div class="app">
+<aside class="sidebar">
+ <a class="brand" href="#"><span class="brand-icon">N<span>✦</span></span><span>NEXUS <b>CHAT</b><small>PRIVATE MESSAGING</small></span></a>
+ <button class="my-profile" id="profile-open"><div class="avatar av-me">A</div><span><b>Артём</b><small>@artem · мой профиль</small></span><i class="online"></i><span class="dots">•••</span></button>
+ <div class="nav-label">МЕНЮ</div>
+ <nav class="nav">
+  <button class="nav-btn active" data-view="chats"><span class="nav-ico">▤</span><span>Все чаты</span><em>3</em></button>
+  <button class="nav-btn" data-view="contacts"><span class="nav-ico">♙</span><span>Контакты</span></button>
+  <button class="nav-btn" data-view="calls"><span class="nav-ico">⌕</span><span>Звонки</span><small>SOON</small></button>
+  <button class="nav-btn" data-view="stories"><span class="nav-ico">◉</span><span>Истории</span></button>
+  <button class="nav-btn" data-view="saved"><span class="nav-ico">▣</span><span>Избранное</span></button>
+ </nav>
+ <div class="side-bottom"><div class="upgrade-card"><span class="spark">✦</span><b>Твоё пространство.</b><p>Общайся без лишнего шума.</p><span class="secure">⌑ Защита в разработке</span></div><button class="nav-btn" data-view="settings"><span class="nav-ico">⚙</span><span>Настройки</span></button><div class="version">NEXUS CHAT <span>v0.2 · UI PREVIEW</span></div></div>
+</aside>
+<main class="main">
+ <header class="mobile-head"><div class="brand mini"><span class="brand-icon">N<span>✦</span></span><span>NEXUS <b>CHAT</b></span></div><button class="avatar av-me" id="mobile-profile">A</button></header>
+ <section class="view active" id="view-chats">
+  <div class="page-head"><div><div class="kicker">ТВОЁ ПРОСТРАНСТВО ОБЩЕНИЯ</div><h1>Сообщения<span class="title-dot">.</span></h1><p class="sub">Все важные разговоры — в одном месте.</p></div><button class="primary-btn" id="compose"><span>＋</span> Новое сообщение</button></div>
+  <div class="chat-workspace">
+   <aside class="chat-sidebar">
+    <div class="list-tools"><div class="search"><span>⌕</span><input id="chat-search" placeholder="Поиск сообщений"></div><button class="square-btn" id="filter-btn">☷</button></div>
+    <div class="filter-tabs"><button class="filter active" data-filter="all">Все</button><button class="filter" data-filter="personal">Личные</button><button class="filter" data-filter="groups">Группы</button></div>
+    <div class="chat-items" id="chat-items">
+     <button class="chat-item selected" data-chat="nexus"><div class="avatar av-nexus">N<span class="verified">✦</span></div><div class="chat-info"><div class="chat-title"><b>NEXUS COMMUNITY</b><time>12:48</time></div><p><span class="typing">NEXUS BOT:</span> Добро пожаловать в пространство.</p></div><i class="count">2</i></button>
+     <button class="chat-item" data-chat="maria"><div class="avatar av-maria">М</div><div class="chat-info"><div class="chat-title"><b>Мария</b><time>11:32</time></div><p>Отправила тебе фотографии ✨</p></div><i class="count">1</i></button>
+     <button class="chat-item" data-chat="alex"><div class="avatar av-alex">А</div><div class="chat-info"><div class="chat-title"><b>Александр</b><time>Вчера</time></div><p>Договорились, до встречи!</p></div></button>
+     <button class="chat-item" data-chat="design"><div class="avatar av-group">D</div><div class="chat-info"><div class="chat-title"><b>Дизайн / идеи</b><time>Пн</time></div><p>Илья: новый вариант уже готов</p></div></button>
+     <button class="chat-item" data-chat="saved"><div class="avatar av-saved">▣</div><div class="chat-info"><div class="chat-title"><b>Избранное</b><time>Пт</time></div><p>Заметки и сохранённые сообщения</p></div></button>
+    </div>
+    <div class="list-footer"><span class="tiny-lock">⌑</span> Личные разговоры должны оставаться личными</div>
+   </aside>
+   <section class="conversation">
+    <div class="conversation-top"><div class="avatar av-nexus" id="active-avatar">N</div><div class="conv-title"><b id="active-name">NEXUS COMMUNITY <span class="verified inline">✦</span></b><small id="active-status">сообщество · 128 участников</small></div><div class="conv-actions"><button class="square-btn" title="Поиск">⌕</button><button class="square-btn" id="chat-details" title="Информация">ⓘ</button><button class="square-btn" title="Ещё">•••</button></div></div>
+    <div class="pinned"><span>⌖</span><div><b>Закреплённое сообщение</b><small>Правила сообщества и важные обновления</small></div><button>×</button></div>
+    <div class="message-area" id="message-area">
+     <div class="day-divider"><span>СЕГОДНЯ</span></div>
+     <div class="system-message">NEXUS BOT создал это пространство</div>
+     <div class="msg-row"><div class="avatar tiny av-bot">N</div><div><div class="sender">NEXUS BOT <time>12:40</time></div><div class="bubble">Добро пожаловать в NEXUS CHAT! 👋<br>Здесь будут твои личные и групповые переписки.</div></div></div>
+     <div class="msg-row"><div class="avatar tiny av-alex">А</div><div><div class="sender">Александр <time>12:44</time></div><div class="bubble">Интерфейс выглядит очень круто. Жду полноценный запуск!</div></div></div>
+     <div class="msg-row mine"><div><div class="sender right">Ты <time>12:48 · ✓✓</time></div><div class="bubble">Скоро всё будет 🚀</div></div></div>
+     <div class="message-hint">Это демонстрационные сообщения. Реальная отправка появится после подключения backend.</div>
+    </div>
+    <div class="composer"><button class="attach" id="attach" title="Вложения">＋</button><input id="message-input" placeholder="Написать сообщение…" disabled><button class="emoji" title="Эмодзи">☺</button><button class="mic" title="Голосовые сообщения — позже">♩</button><button class="send" disabled>➤</button></div>
+    <div class="composer-note">Сообщения пока не отправляются · демонстрационный режим</div>
+   </section>
   </div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="./js/app.js"></script>
-</body>
-</html>
+ </section>
+ <section class="view" id="view-contacts">
+  <div class="page-head"><div><div class="kicker">ТВОЙ КРУГ ОБЩЕНИЯ</div><h1>Контакты<span class="title-dot">.</span></h1><p class="sub">Люди, с которыми ты на связи.</p></div><button class="primary-btn" id="add-contact">＋ Добавить контакт</button></div>
+  <div class="toolbar"><div class="search wide"><span>⌕</span><input id="people-search" placeholder="Поиск по имени или @username"></div><span class="muted">2 контакта</span></div>
+  <div class="people-grid">
+   <article class="person-card"><div class="person-cover cover-one"></div><div class="person-avatar av-alex">А<i></i></div><div class="person-body"><b>Александр</b><small>@alex_demo</small><p>На связи и готов к разговору.</p><div class="person-actions"><button class="primary-btn small" data-toast="Личные сообщения подключим после Firebase.">Написать</button><button class="square-btn">•••</button></div></div></article>
+   <article class="person-card"><div class="person-cover cover-two"></div><div class="person-avatar av-maria">М<i></i></div><div class="person-body"><b>Мария</b><small>@maria_demo</small><p>Люблю фотографию и путешествия.</p><div class="person-actions"><button class="primary-btn small" data-toast="Личные сообщения подключим после Firebase.">Написать</button><button class="square-btn">•••</button></div></div></article>
+   <article class="invite-card"><div class="invite-icon">＋</div><b>Здесь может быть твой друг</b><p>Найди человека по уникальному имени пользователя.</p><button class="outline-btn" id="invite">Найти по @username</button></article>
+  </div>
+ </section>
+ <section class="view" id="view-stories">
+  <div class="page-head"><div><div class="kicker">МГНОВЕНИЯ ИЗ ЖИЗНИ</div><h1>Истории<span class="title-dot">.</span></h1><p class="sub">Короткие моменты, которыми хочется поделиться.</p></div><button class="primary-btn" id="create-story">＋ Добавить историю</button></div>
+  <div class="stories-row">
+   <button class="story-card own" id="my-story"><div class="story-bg story-own-bg"><span class="plus-story">＋</span></div><div class="story-caption"><b>Моя история</b><small>Поделись моментом</small></div></button>
+   <button class="story-card"><div class="story-bg story-maria"><span class="story-person av-maria">М</span><span class="story-viewed">М</span></div><div class="story-caption"><b>Мария</b><small>2 часа назад</small></div></button>
+   <button class="story-card"><div class="story-bg story-alex"><span class="story-person av-alex">А</span></div><div class="story-caption"><b>Александр</b><small>Вчера</small></div></button>
+   <button class="story-card"><div class="story-bg story-design"><span class="story-person av-group">D</span></div><div class="story-caption"><b>Дизайн</b><small>Вчера</small></div></button>
+  </div>
+  <div class="story-empty"><div class="story-orbit">◉</div><h2>Истории создают моменты</h2><p>Здесь будут фотографии и видео твоих контактов. Истории будут автоматически исчезать по истечении срока публикации.</p><button class="outline-btn" id="story-learn">Как это работает</button></div>
+ </section>
+ <section class="view" id="view-settings">
+  <div class="page-head"><div><div class="kicker">НАСТРОЙ ПОД СЕБЯ</div><h1>Настройки<span class="title-dot">.</span></h1><p class="sub">Твоё приложение — твои правила.</p></div></div>
+  <div class="settings-layout"><aside class="settings-menu"><button class="setting-tab active" data-setting="appearance">◐ Внешний вид</button><button class="setting-tab" data-setting="account">♙ Аккаунт</button><button class="setting-tab" data-setting="privacy">⌑ Конфиденциальность</button><button class="setting-tab" data-setting="notifications">♧ Уведомления</button><button class="setting-tab" data-setting="chat">▤ Настройки чатов</button></aside>
+   <div class="settings-content">
+    <div class="setting-panel active" id="setting-appearance"><div class="panel-heading"><b>Внешний вид</b><small>Все изменения сохраняются только на этом устройстве.</small></div>
+     <div class="setting-block"><label>Тема приложения</label><div class="theme-options"><button class="theme-choice active" data-theme="dark"><span class="theme-preview dark-preview"></span><b>Тёмная</b></button><button class="theme-choice" data-theme="amoled"><span class="theme-preview amoled-preview"></span><b>AMOLED</b></button><button class="theme-choice" data-theme="light"><span class="theme-preview light-preview"></span><b>Светлая</b></button></div></div>
+     <div class="setting-block"><label>Акцентный цвет</label><div class="swatches"><button class="swatch selected" data-color="#a77aff" style="--swatch:#a77aff"></button><button class="swatch" data-color="#6e9cff" style="--swatch:#6e9cff"></button><button class="swatch" data-color="#e879b4" style="--swatch:#e879b4"></button><button class="swatch" data-color="#45c9a0" style="--swatch:#45c9a0"></button><input type="color" id="custom-color" value="#a77aff" aria-label="Свой цвет"></div></div>
+     <div class="setting-block"><label>Размер текста <span id="font-value">16 px</span></label><input class="range" id="font-size" type="range" min="14" max="19" value="16"></div>
+     <div class="setting-block"><label>Анимации интерфейса</label><label class="toggle"><input type="checkbox" id="animations" checked><span></span></label></div>
+    </div>
+    <div class="setting-panel" id="setting-account"><div class="panel-heading"><b>Аккаунт</b><small>Управление профилем и устройствами.</small></div><div class="notice"><b>Firebase ещё не подключён</b><p>Регистрация, вход, смена имени и управление устройствами станут доступны после настройки backend.</p></div><button class="outline-btn" data-toast="Сначала подключим Firebase Authentication.">Подключить аккаунт</button></div>
+    <div class="setting-panel" id="setting-privacy"><div class="panel-heading"><b>Конфиденциальность</b><small>Управляй тем, чем делишься.</small></div><div class="notice warn"><b>E2EE пока не реализовано</b><p>Не отправляй реальные личные сообщения. Сквозное шифрование будет включено только после полноценной интеграции и проверки.</p></div><div class="setting-line">Показывать статус онлайн <span class="coming">ПОЗЖЕ</span></div><div class="setting-line">Кто видит фото профиля <span class="coming">ПОЗЖЕ</span></div><div class="setting-line">Двухфакторная аутентификация <span class="coming">ПОЗЖЕ</span></div></div>
+    <div class="setting-panel" id="setting-notifications"><div class="panel-heading"><b>Уведомления</b><small>Настрой оповещения о новых событиях.</small></div><div class="notice">Push-уведомления будут настроены после подключения Firebase Cloud Messaging. Поддержка фоновых уведомлений зависит от браузера и iOS.</div></div>
+    <div class="setting-panel" id="setting-chat"><div class="panel-heading"><b>Настройки чатов</b><small>Внешний вид переписок.</small></div><div class="setting-line">Обои чатов <span class="coming">ПОЗЖЕ</span></div><div class="setting-line">Форма сообщений <span class="coming">ПОЗЖЕ</span></div><div class="setting-line">Автоматическое удаление <span class="coming">ПОЗЖЕ</span></div></div>
+   </div>
+  </div>
+ </section>
+ <section class="view" id="view-calls"><div class="page-head"><div><div class="kicker">ВСЕГДА НА СВЯЗИ</div><h1>Звонки<span class="title-dot">.</span></h1><p class="sub">Голосовые и видеозвонки появятся в следующих этапах.</p></div></div><div class="coming-large">⌕<h2>Звонки скоро появятся</h2><p>Сначала создадим надёжную основу аккаунтов и сообщений.</p></div></section>
+ <section class="view" id="view-saved"><div class="page-head"><div><div class="kicker">ВАЖНОЕ ПОД РУКОЙ</div><h1>Избранное<span class="title-dot">.</span></h1><p class="sub">Сохраняй сообщения, файлы и заметки.</p></div></div><div class="coming-large">▣<h2>Твоё личное хранилище</h2><p>Сохранённые сообщения появятся после подключения чатов.</p></div></section>
+</main>
+<nav class="mobile-nav"><button class="active" data-view="chats"><span>▤</span><small>Чаты</small></button><button data-view="contacts"><span>♙</span><small>Контакты</small></button><button data-view="stories"><span>◉</span><small>Истории</small></button><button data-view="settings"><span>⚙</span><small>Настройки</small></button></nav>
+</div>
+<div class="modal-backdrop" id="modal"><div class="modal"><button class="modal-close" id="modal-close">×</button><div class="modal-icon">✦</div><h2 id="modal-title">NEXUS CHAT</h2><p id="modal-text">Функция будет подключена на следующем этапе разработки.</p><button class="primary-btn" id="modal-ok">Понятно</button></div></div>
+<div class="toast" id="toast"></div>
+<script type="module" src="./js/app.js"></script>
+</body></html>

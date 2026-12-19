@@ -1,11 +1,10 @@
 {
   "name": "NEXUS CHAT",
   "short_name": "NEXUS",
-  "description": "Приватное пространство для общения",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#09080f",
-  "theme_color": "#09080f",
+  "background_color": "#090812",
+  "theme_color": "#090812",
   "icons": [
     {
       "src": "./assets/icon.svg",
